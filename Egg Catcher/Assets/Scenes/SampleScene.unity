@@ -220,7 +220,7 @@ Transform:
   m_GameObject: {fileID: 42636098}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -3.96, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -454,7 +454,13 @@ MonoBehaviour:
   eggTimerMax: 5
   eggTimerMin: 2
   eggTimerCurrent: 0
-  theEggs: []
+  theEggs:
+  - {fileID: 7153954618247420409, guid: acfd112060a7deb46ac3dc0455e55877, type: 3}
+  - {fileID: 7153954618247420409, guid: 8b9856860aa10f9408e924688cfac8f3, type: 3}
+  - {fileID: 7153954618247420409, guid: de477bedd91ef454d9c3ad63d54ace8b, type: 3}
+  - {fileID: 7153954618247420409, guid: adf5ef2162fe30148839806799998866, type: 3}
+  - {fileID: 7153954618247420409, guid: 332b602ba4881554294058e2fd704100, type: 3}
+  - {fileID: 7153954618247420409, guid: bdf8269e8a7e2204095a7848512cf433, type: 3}
 --- !u!4 &1744703781
 Transform:
   m_ObjectHideFlags: 0
