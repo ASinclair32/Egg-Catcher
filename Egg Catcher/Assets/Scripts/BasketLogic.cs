@@ -51,6 +51,9 @@ public class BasketLogic : MonoBehaviour
 
             //This adds the score of the hit egg, to the score held in the gamemanager
             gameManager.score += collision.GetComponent<EggLogic>().score;
+
+            //destorys the egg that hit the basket
+            Destroy(collision.gameObject);
         }
     }
 }
