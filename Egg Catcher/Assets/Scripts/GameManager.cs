@@ -28,11 +28,11 @@ public class GameManager : MonoBehaviour
     {
         //calculate the min and max X bounds using the camera
         //These values represent the bottome left and bottom right of the screen
-        Vector3 leftBound = Camera.main.ViewportToWorldPoint(new Vector3(0,0,0));
-        Vector3 rightBound = Camera.main.ViewportToWorldPoint(new Vector3(1,0,0));
+        Vector3 leftBound = Camera.main.ViewportToWorldPoint(new Vector3(0, 0, 0));
+        Vector3 rightBound = Camera.main.ViewportToWorldPoint(new Vector3(1, 0, 0));
 
         //Get the upper bounds of the camera
-        Vector3 topBound = Camera.main.ViewportToWorldPoint(new Vector3(0,1,0));
+        Vector3 topBound = Camera.main.ViewportToWorldPoint(new Vector3(0, 1, 0));
 
         //Assign our minX and maxX values the X value derived from the camera
         minX = leftBound.x;
@@ -40,11 +40,38 @@ public class GameManager : MonoBehaviour
 
         //Assign our Y spawn point
         spawnY = topBound.y;
+
+        //sets our eggTimer to minimun possible spawn time to start
+        eggTimerCurrent = eggTimerMax;
+
+        //sets our EndGameTimer to start position
+        endGameTimerCurrent = endGameTimerMax;
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        //reduces or timers
+        eggTimerCurrent -= Time.deltaTime;
+        endGameTimerCurrent -= Time.deltaTime;
+
+        //if its time for an egg to spawn
+        if (eggTimerCurrent <= 0)
+        {
+            SpawnEgg();
+        }
+
+    }
+
+    public void SpawnEgg()
+    {
+        //resets egg timer to a point between max and min values
+        eggTimerCurrent = Random.Range(eggTimerMin, eggTimerMax);
+
+        //sets a random range in X-axis
+        float randomX = Random.Range(minX, maxX);
+
+        //creates a point for egg to spawn at
+        Vector3 spawnPosition = new Vector3(randomX, spawnY, 0);
     }
 }
