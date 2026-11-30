@@ -28,10 +28,15 @@ public class BasketLogic : MonoBehaviour
 
         Vector2 newVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
         
-        
-        Debug.Log("" + newVelocity);
 
 
         rb.linearVelocity = newVelocity;
+    }
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.tag == "Egg")
+        {
+            Debug.Log("I have hit an egg");
+        }
     }
 }
